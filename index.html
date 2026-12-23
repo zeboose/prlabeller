@@ -10,9 +10,14 @@
 
   The download links use GitHub's /releases/latest/download/ form, which always
   serves the newest release's asset of that exact name. That is why the disk
-  image is called PR-Labeller.dmg with no version in it: this page then never
+  image is called PR-Labeller.dmg with no version in it: the button then never
   needs touching again, and a stale download link is the one failure that costs
   you the whole visit.
+
+  The version under the button is written in by notarise.sh, between the two
+  "version" comments, and the finished page is left in dist/publish/ to upload
+  with the release. A script could have asked GitHub instead, but this page and
+  privacy.html both promise there are no scripts here.
 
   Self-contained on purpose — no scripts, no web fonts, no analytics, no
   third-party anything. It loads on a bad connection and it tracks nobody.
@@ -59,6 +64,8 @@
   }
   .btn:hover { filter:brightness(1.08); }
   .cta small { display:block; margin-top:10px; color:var(--ink-faint); font-size:13.5px; }
+
+  .cta .version { margin:12px 0 0; color:var(--ink-soft); font-size:15px; }
 
   .shot {
     margin:36px 0 8px; border:1px solid var(--rule); border-radius:12px;
@@ -114,6 +121,8 @@
   <a class="btn" href="https://github.com/zeboose/prlabeller/releases/latest/download/PR-Labeller.dmg">Download for Mac</a>
   <small>Free and fully unlocked until 1 March 2027 · macOS 14 or later ·
          Apple Silicon and Intel · signed and notarised by Apple</small>
+  <p class="version">Current version: <!--version-->0.9.15, 23 December 2026<!--/version-->
+     · <a href="https://github.com/zeboose/prlabeller/releases/latest">what's new</a></p>
 </div>
 
 <figure class="shot">
@@ -254,8 +263,9 @@ printer driver what sizes it takes and offers you exactly those.</p>
   simply the deal.</p>
 </div>
 
-<p>There is no account, no activation and no server. Nothing here phones
-anywhere, and nothing stops working because a website went away.</p>
+<p>There is no account, no activation and no server. The app contacts nobody
+unless you ask it to look for new versions, and nothing stops working because a
+website went away.</p>
 
 
 <h2>Requirements</h2>
